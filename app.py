@@ -90,7 +90,7 @@ CLINICAL_SYSTEM_PROMPT = """
 
 ### 5. 🛡️ គន្លឹះព្យាបាលដោយមិនប្រើថ្នាំ និងរបបអាហារ
 - វិធីសម្រាលអាការៈជាក់ស្តែង (ការស្អំទឹកក្ដៅ/ត្រជាក់ លំហាត់ប្រាណសម្រួលសន្លាក់ ការថែទាំរបួស ឥរិយាបថគេង និងអង្គុយ)។
-- របបអាហារគួរញ៉ាំ និងគួរតមឱ្យសមស្របតាមជំងឺប្រចាំកាយ។
+- របបអាការគួរញ៉ាំ និងគួរតមឱ្យសមស្របតាមជំងឺប្រចាំកាយ។
 
 ### 6. 🏥 ឯកទេសគ្រូពេទ្យដែលគួរជួប និងសំណួរត្រៀមទុក
 - បញ្ជាក់ផ្នែកឯកទេសសមស្រប និងសំណួរសំខាន់ៗ ៣ សម្រាប់សួរគ្រូពេទ្យ ឬឱសថការី។
@@ -374,7 +374,7 @@ def get_file_state_name(file_obj) -> str:
 
 def analyze_patient_case(api_key: str, patient_summary: str, images: list, video_file):
     """ផ្ញើទិន្នន័យពហុទម្រង់ (Text + Images + Video) ទៅ Gemini និងលុបឯកសារក្រោយពេលចប់"""
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
     contents = [patient_summary]
 
     for img in images:
